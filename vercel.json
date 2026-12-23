@@ -1,0 +1,2 @@
+{"framework":null,"installCommand":"true","buildCommand":"node build.mjs","outputDirectory":"dist","cleanUrls":true,"trailingSlash":false,
+"headers":[{"source":"/(fonts|posters|video|img)/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=604800"}]}]}

@@ -1,0 +1,25 @@
+name: עדכון דיבובים מאקודאב
+on:
+  schedule:
+    - cron: '47 3 * * *'   # every morning, after echodub's own nightly update
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: node scripts/update.mjs
+      - run: node build.mjs
+      - name: Save changes
+        run: |
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add content/dubs.json public/posters
+          git diff --cached --quiet || (git commit -m "עדכון דיבובים $(date -u +%F)" && git pull --rebase && git push)

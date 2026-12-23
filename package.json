@@ -1,0 +1,1 @@
+{"name":"assaf-dgani","private":true,"type":"module","scripts":{"build":"node build.mjs","update":"node scripts/update.mjs"},"optionalDependencies":{},"devDependencies":{"sharp":"0.35.6"}}
