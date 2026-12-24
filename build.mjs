@@ -16,7 +16,7 @@ const page=(id,title,desc,body,extra='')=>{const path=P.find(p=>p[0]===id)?.[1]?
 <body class="p-${id}"><a class="skip" href="#main">דילוג לתוכן</a>
 <nav class="tabs" aria-label="ניווט ראשי"><ul>${P.map(([k,h,t])=>`<li><a href="${h}"${k===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic[k]}"/></svg>${t}</a></li>`).join('')}</ul></nav>
 <main id="main" tabindex="-1">${body}</main>
-<footer><p>אסף דגני, שחקן תיאטרון, מדבב וזמר</p></footer><script src="/site.js?v=${V}" defer></script></body></html>`};
+<footer><p>אסף דגני, שחקן תיאטרון, מדבב וזמר</p><p>עיצוב ובניית האתר: אליאור מצליח סאסי</p></footer><script src="/site.js?v=${V}" defer></script></body></html>`};
 const cv=c=>`<a class="btn ${c}" href="/assaf-dgani-cv.pdf" download="אסף דגני - קורות חיים.pdf">קורות חיים (PDF)</a>`;
 // home: every line is title first, then the character
 const line=(t,r)=>`<li><strong>${e(t)}</strong>${r?`<span>${e(r)}</span>`:''}</li>`;
